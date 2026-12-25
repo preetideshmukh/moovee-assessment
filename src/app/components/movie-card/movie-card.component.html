@@ -1,0 +1,33 @@
+<button
+  type="button"
+  class="card"
+  [style.--accent]="accent()"
+  [attr.aria-label]="movie().title + (movie().year ? ' (' + movie().year + ')' : '') + ', view details'"
+  (click)="selected.emit(movie())"
+>
+  <div class="poster">
+    @if (movie().imageUrl && !imageFailed()) {
+      <img
+        [src]="movie().imageUrl"
+        alt=""
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        (error)="imageFailed.set(true)"
+      />
+    } @else {
+      <span class="placeholder" aria-hidden="true">{{ movie().title.charAt(0) }}</span>
+    }
+  </div>
+
+  <div class="info">
+    <span class="year">{{ movie().year ?? '' }}</span>
+    <h2 class="title">{{ movie().title }}</h2>
+    <ul class="genres">
+      @for (genre of genres; track genre) {
+        <li>{{ genre }}</li>
+      }
+    </ul>
+  </div>
+
+  <span class="rating">{{ movie().rating !== null ? movie().rating!.toFixed(1) : '–' }}</span>
+</button>

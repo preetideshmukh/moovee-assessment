@@ -1,0 +1,61 @@
+<div class="backdrop" (click)="close()">
+  <div
+    class="dialog"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="movie().title"
+    [style.--accent]="accent()"
+    (click)="$event.stopPropagation()"
+  >
+    <button #closeButton type="button" class="close" aria-label="Close" (click)="close()">&times;</button>
+
+    <div class="poster">
+      @if (movie().imageUrl && !imageFailed()) {
+        <img [src]="movie().imageUrl" [alt]="'Poster for ' + movie().title" referrerpolicy="no-referrer" (error)="imageFailed.set(true)" />
+      } @else {
+        <span class="placeholder" aria-hidden="true">{{ movie().title.charAt(0) }}</span>
+      }
+    </div>
+
+    <div class="content">
+      <p class="meta">
+        @if (movie().year) {
+          <span>{{ movie().year }}</span>
+        }
+        @if (runtime) {
+          <span>{{ runtime }}</span>
+        }
+        @if (movie().rank) {
+          <span>Rank #{{ movie().rank }}</span>
+        }
+      </p>
+
+      <h2>{{ movie().title }}</h2>
+
+      <ul class="genres">
+        @for (genre of movie().genres; track genre) {
+          <li>{{ genre }}</li>
+        }
+      </ul>
+
+      <p class="plot">{{ movie().plot || 'No plot available for this one.' }}</p>
+
+      <dl>
+        @if (movie().directors.length) {
+          <dt>{{ movie().directors.length > 1 ? 'Directors' : 'Director' }}</dt>
+          <dd>{{ movie().directors.join(', ') }}</dd>
+        }
+        @if (movie().actors.length) {
+          <dt>Starring</dt>
+          <dd>{{ movie().actors.join(', ') }}</dd>
+        }
+        @if (movie().releaseDate) {
+          <dt>Released</dt>
+          <dd>{{ movie().releaseDate | date: 'd MMMM y' }}</dd>
+        }
+      </dl>
+    </div>
+
+    <span class="rating">{{ movie().rating !== null ? movie().rating!.toFixed(1) : '–' }}</span>
+  </div>
+</div>

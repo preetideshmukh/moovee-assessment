@@ -1,0 +1,43 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding-right: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding-left: 24px;
+}
+
+.slash {
+  height: 100%;
+  width: auto;
+}
+
+.wordmark {
+  height: 22px;
+  width: auto;
+}
+
+.avatar {
+  border-radius: 50%;
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding-right: 14px;
+  }
+  .brand {
+    padding-left: 14px;
+    gap: 10px;
+  }
+  .wordmark {
+    height: 18px;
+  }
+}

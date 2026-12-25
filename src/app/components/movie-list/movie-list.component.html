@@ -1,0 +1,34 @@
+<section class="hero">
+  <h1>Find your new favourite flic...</h1>
+  <app-search-box (searchChange)="onSearch($event)" />
+</section>
+
+<section class="results" aria-live="polite">
+  @if (movies().length) {
+    <ul class="grid">
+      @for (movie of movies(); track movie.id; let i = $index) {
+        <li>
+          <app-movie-card [movie]="movie" [accent]="accent(i)" (selected)="open($event, i)" />
+        </li>
+      }
+    </ul>
+  }
+
+  @if (error()) {
+    <div class="message">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="retry()">Try again</button>
+    </div>
+  } @else if (loading()) {
+    <p class="message">{{ movies().length ? 'Loading more...' : 'Loading...' }}</p>
+  } @else if (!movies().length) {
+    <p class="message">No movies found. Try searching for something else.</p>
+  } @else if (hasMore()) {
+    <!-- gets re-created after each page loads, which makes the observer check it again -->
+    <div class="sentinel" appInView (inView)="loadNextPage()"></div>
+  }
+</section>
+
+@if (selected(); as current) {
+  <app-movie-detail [movie]="current.movie" [accent]="current.accent" (closed)="selected.set(null)" />
+}
